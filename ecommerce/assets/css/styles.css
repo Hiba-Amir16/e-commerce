@@ -1,0 +1,279 @@
+/* Product detail image fix: always fill box, look consistent */
+#product-image {
+  width: 100%;
+  max-width: 400px;
+  height: 320px;
+  object-fit: cover;
+  object-position: center;
+  background: #222;
+  margin: 0 auto 1rem auto;
+  display: block;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  border-radius: 1rem;
+}
+/* Ensure equal size for product card images */
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+  width: 100%;
+  background: #f4f4f4;
+  border-bottom: 1px solid #eee;
+}
+/* Outermost Container Styling */
+.container.outer-bg {
+  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.40);
+  padding: 2rem;
+}
+.container.outer-bg h2,
+.container.outer-bg p,
+.container.outer-bg .card-title,
+.container.outer-bg .card-text,
+.container.outer-bg a,
+.container.outer-bg label {
+  color: #189997 !important;
+}
+
+/* Cart Table Styling - Custom Black/White for Cart Section Only */
+.cart-section {
+  background: #111 !important;
+  border-radius: 1.1rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.40);
+  padding: 1.2rem 1rem 1.2rem 1rem;
+  max-width: 520px;
+  margin: 2.5rem auto 0 auto;
+  min-width: 320px;
+  width: 100%;
+  display: block;
+}
+.cart-section .table {
+  background: transparent;
+}
+.cart-section .table thead th {
+  background: #000 !important;
+  color: #fff !important;
+  border: none;
+}
+.cart-section .table tbody tr {
+  background: #181818 !important;
+}
+.cart-section .table td,
+.cart-section .table th {
+  color: #fff !important;
+}
+.cart-section h2,
+.cart-section h4 {
+  color: #fff !important;
+}
+.cart-section .btn {
+  color: #fff !important;
+}
+.cart-section .btn-outline-danger {
+  background: #181818 !important;
+  color: #e11d48 !important;
+  border-color: #e11d48 !important;
+}
+.cart-section .btn-outline-danger:hover {
+  background: #e11d48 !important;
+  color: #fff !important;
+}
+
+.btn-success {
+  background: var(--primary) !important;
+  border: none;
+  color: #fff !important;
+}
+.btn-success:hover {
+  background: var(--primary-dark) !important;
+  color: #fff !important;
+}
+.btn-outline-danger {
+  border-color: #e11d48 !important;
+  color: #e11d48 !important;
+  background: #fff !important;
+}
+.btn-outline-danger:hover {
+  background: #e11d48 !important;
+  color: #fff !important;
+}
+/* styles.css - Custom styles and animations for the ecommerce site */
+
+body {
+  background: var(--primary-bg);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--primary);
+}
+
+/* Color Palette */
+/* Modern Dark Theme: Midnight Blue & Deep Teal */
+:root {
+  --primary-bg: #0A192F; /* Midnight Blue */
+  --section-bg: #1C2E4A; /* Slightly lighter for cards/sections */
+  --primary: #E0E0E0; /* Light gray for text */
+  --primary-dark: #1A1A1A;
+  --accent: #00BFAE; /* Modern Deep Teal */
+  --accent-hover: #009e8e;
+  --card-bg: #1C2E4A;
+  --card-shadow: 0 8px 32px rgba(10,25,47,0.30);
+  --footer-bg: #101B2A;
+  --footer-text: #E0E0E0;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--section-bg) !important;
+  border-bottom: 2px solid var(--primary-dark);
+}
+.navbar .navbar-brand {
+  color: var(--accent) !important;
+  letter-spacing: 1px;
+  font-weight: bold;
+  font-size: 1.7rem;
+  transition: color 0.2s;
+}
+.navbar .navbar-brand:hover {
+  color: var(--accent-hover) !important;
+}
+.navbar .nav-link {
+  color: var(--primary) !important;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.navbar .nav-link.active, .navbar .nav-link:hover {
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn-primary, .btn-animated, .shop-now-btn {
+  background: var(--accent) !important;
+  border: none;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(29,233,182,0.10), 0 2px 8px rgba(10,25,47,0.18);
+  border-radius: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover, .btn-animated:hover, .shop-now-btn:hover {
+  background: var(--accent-hover) !important;
+  color: #fff !important;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(29,233,182,0.18), 0 2px 8px rgba(10,25,47,0.22);
+}
+.btn-outline-primary {
+  border-color: #a0d4f5 !important;
+  color: #93cdf1 !important;
+  background: #181818 !important;
+}
+.btn-outline-primary:hover {
+  background: #77b7de !important;
+  color: #181818 !important;
+}
+
+/* Cards */
+.card {
+  background: var(--section-bg);
+  border: none;
+  box-shadow: var(--card-shadow);
+  border-radius: 1rem;
+  transition: box-shadow 0.3s, transform 0.3s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.card-title {
+  color: #fff;
+  font-weight: 600;
+}
+.card-hover:hover {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.50);
+  border-color: #224961;
+}
+
+/* Section Headings */
+h2, .display-4, .card-title, .card-text, .nav-link, .navbar-brand, .footer, p, a, label, th, td, input, textarea {
+  color: var(--primary) !important;
+}
+
+  /* Contact form input/textarea: black text, blinking cursor */
+  input.form-control, textarea.form-control {
+    color: #111 !important;
+    caret-color: #111;
+    background: #fff;
+  }
+  input.form-control:focus, textarea.form-control:focus {
+    color: #111 !important;
+    background: #fff;
+    outline: 2px solid #224961;
+    box-shadow: 0 0 0 0.2rem rgba(34,73,97,0.15);
+    caret-color: #111;
+}
+
+/* Card Alignment Utility */
+.card-align-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: stretch;
+}
+.card-align-row > .col-md-3 {
+  display: flex;
+}
+
+/* Footer */
+footer.bg-dark {
+  background: var(--footer-bg) !important;
+  color: var(--footer-text) !important;
+  border-top: 2px solid var(--primary-dark);
+}
+
+/* Accent */
+.accent {
+  color: var(--accent);
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 1s ease-in;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.card-hover {
+  transition: transform 0.3s cubic-bezier(.25,.8,.25,1), box-shadow 0.3s;
+}
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.btn-animated {
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+.btn-animated:hover {
+  background: #0056b3;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* Page transitions */
+.page-transition {
+  animation: slideIn 0.7s cubic-bezier(.25,.8,.25,1);
+}
+@keyframes slideIn {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .card-hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
